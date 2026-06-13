@@ -1295,3 +1295,176 @@ button, input, textarea, select {
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------
+   ADMINISTRATIVE DASHBOARD STYLES
+------------------------------------------------------ */
+.admin-body {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+}
+
+/* Centered Admin Login Card */
+.admin-login-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background-color: var(--bg-primary);
+}
+
+.admin-login-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--card-shadow-hover);
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Dashboard Content Grid */
+.admin-dashboard-wrap {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-stat-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-fast);
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.admin-stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.admin-stat-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.admin-stat-val {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+  line-height: 1.2;
+}
+
+/* Interest Category Badges (Light & Dark Variants) */
+.category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.775rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Category: Education */
+.badge-education {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+[data-theme="dark"] .badge-education {
+  background-color: #1e3a8a;
+  color: #93c5fd;
+}
+
+/* Category: Food */
+.badge-food {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+[data-theme="dark"] .badge-food {
+  background-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+/* Category: Hygiene */
+.badge-hygiene {
+  background-color: #ccfbf1;
+  color: #0f766e;
+}
+[data-theme="dark"] .badge-hygiene {
+  background-color: #115e59;
+  color: #99f6e4;
+}
+
+/* Category: Creative */
+.badge-creative {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+}
+[data-theme="dark"] .badge-creative {
+  background-color: #581c87;
+  color: #d8b4fe;
+}
+
+/* Category: Outreach */
+.badge-outreach {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+[data-theme="dark"] .badge-outreach {
+  background-color: #78350f;
+  color: #fcd34d;
+}
+
+/* Table Row Hover State */
+.admin-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* Table Container scroll shadow */
+.table-container {
+  position: relative;
+}
+
+/* Delete confirmation button transitions */
+.delete-btn {
+  transition: all var(--transition-fast) !important;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.delete-btn:hover {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+}
+

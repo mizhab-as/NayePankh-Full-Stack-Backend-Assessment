@@ -207,15 +207,41 @@ document.addEventListener('DOMContentLoaded', () => {
       const volName = document.getElementById('vol-name').value.trim();
       const volEmail = document.getElementById('vol-email').value.trim();
       const volPhone = document.getElementById('vol-phone').value.trim();
+      const volInterest = document.getElementById('vol-interest').value;
+      const volMessage = document.getElementById('vol-message').value.trim();
 
-      if (!volName || !volEmail || !volPhone) {
-        showToast('Please fill out all fields.', 'info');
+      if (!volName || !volEmail || !volPhone || !volInterest) {
+        showToast('Please fill out all required fields.', 'info');
         return;
       }
 
-      // Simulate volunteer registration callback
-      showToast(`Welcome to NayePankh, ${volName}! We have sent details to ${volEmail}.`, 'success');
-      volunteerForm.reset();
+      // Send to backend API
+      fetch('/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: volName,
+          email: volEmail,
+          phone: volPhone,
+          interest: volInterest,
+          message: volMessage
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showToast(`Welcome to NayePankh, ${volName}! Your registration was successful.`, 'success');
+          volunteerForm.reset();
+        } else {
+          showToast(data.message || 'Registration failed. Please check details.', 'info');
+        }
+      })
+      .catch(error => {
+        console.error('Registration Error:', error);
+        showToast('Network error. Could not connect to the server.', 'info');
+      });
     });
   }
 

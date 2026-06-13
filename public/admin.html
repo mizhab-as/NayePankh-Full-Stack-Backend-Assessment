@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NayePankh Foundation - Admin Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Unified Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 1. LOGIN CONTAINER -->
+  <div id="login-container" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M2 22C2 22 6 18 12 18C18 18 22 22 22 22" />
+          <path d="M12 18V2" />
+          <path d="M12 6C14 6 18 8 20 11C22 14 20 18 17 18C14 18 12 15 12 15C12 15 10 18 7 18C4 18 2 14 4 11C6 8 10 6 12 6Z" />
+        </svg>
+        <span class="logo-text">Naye<span>Pankh</span></span>
+      </div>
+      
+      <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 0.5rem;">Admin Panel</h2>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Please authenticate to access submissions.</p>
+
+      <form id="login-form" class="form-wrap">
+        <div class="form-group">
+          <label for="admin-user">Username</label>
+          <input type="text" id="admin-user" class="form-input" placeholder="admin" required>
+        </div>
+        <div class="form-group">
+          <label for="admin-pass">Password</label>
+          <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Authenticate</button>
+      </form>
+      
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="index.html" style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">← Back to Landing Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD CONTAINER -->
+  <div id="dashboard-container" class="admin-dashboard-wrap" style="display: none;">
+    
+    <!-- Admin Header -->
+    <header class="header" style="position: sticky;">
+      <div class="container nav-container">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24">
+            <path d="M2 22C2 22 6 18 12 18C18 18 22 22 22 22" />
+            <path d="M12 18V2" />
+            <path d="M12 6C14 6 18 8 20 11C22 14 20 18 17 18C14 18 12 15 12 15C12 15 10 18 7 18C4 18 2 14 4 11C6 8 10 6 12 6Z" />
+          </svg>
+          <span class="logo-text">Naye<span>Pankh</span> <span style="font-size: 0.9rem; font-weight: 500; opacity: 0.8; padding-left: 0.5rem; border-left: 1px solid var(--border-color); color: var(--text-primary);">Dashboard</span></span>
+        </div>
+        
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Content -->
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
+      
+      <!-- 2.1 Statistics Cards -->
+      <section class="admin-stats-grid" style="margin-bottom: 2.5rem;">
+        
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background-color: var(--primary-light); color: var(--primary);">👤</div>
+          <div>
+            <span class="admin-stat-label">Total Volunteers</span>
+            <h3 class="admin-stat-val" id="stat-total">0</h3>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background-color: var(--accent-light); color: var(--accent);">📊</div>
+          <div>
+            <span class="admin-stat-label">Main Preference</span>
+            <h3 class="admin-stat-val" id="stat-preference">-</h3>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background-color: #fef3c7; color: #d97706;">⚡</div>
+          <div>
+            <span class="admin-stat-label">New Registrations (24h)</span>
+            <h3 class="admin-stat-val" id="stat-new">0</h3>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 2.2 Table Operations Bar -->
+      <section class="table-operations" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        
+        <div style="display: flex; gap: 1rem; flex: 1; min-width: 280px; flex-wrap: wrap;">
+          <!-- Search input -->
+          <div style="flex: 1; min-width: 200px; position: relative;">
+            <input type="text" id="search-input" class="form-input" placeholder="🔍 Search by name or email..." style="padding-left: 2.25rem;">
+          </div>
+          
+          <!-- Category Filter dropdown -->
+          <div style="width: 220px;">
+            <select id="filter-interest" class="form-input select-input" style="padding-right: 2rem;">
+              <option value="">All Categories</option>
+              <option value="education">Educational Mentorship</option>
+              <option value="food">Food Distribution</option>
+              <option value="hygiene">Menstrual Hygiene</option>
+              <option value="creative">Content Writing & Graphics</option>
+              <option value="outreach">On-field Coordination</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CSV Export Button -->
+        <button id="export-btn" class="btn btn-primary">
+          <span style="font-size: 1.1rem; line-height: 1;">📥</span> Export CSV Report
+        </button>
+
+      </section>
+
+      <!-- 2.3 Main Data Table -->
+      <section class="table-container" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--card-shadow);">
+        <div style="overflow-x: auto; width: 100%;">
+          <table class="admin-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+            <thead>
+              <tr style="background-color: var(--bg-tertiary); border-bottom: 1px solid var(--border-color);">
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary);">Name</th>
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary);">Contact Info</th>
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary);">Category</th>
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary);">Date Registered</th>
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary);">Statement / Notes</th>
+                <th style="padding: 1rem 1.5rem; font-weight: 700; color: var(--text-primary); text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Rendered via JavaScript -->
+              <tr>
+                <td colspan="6" style="padding: 3rem 1.5rem; text-align: center; color: var(--text-muted);">
+                  Loading volunteer submissions...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Script File -->
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,19 +1,38 @@
-# NayePankh Foundation - Frontend Development Internship Task
+# NayePankh Foundation - Full Stack Volunteer Registration System
 
-A modern, highly interactive, and fully responsive landing page developed for **NayePankh Foundation** as part of the Front-End Development Internship selection task.
+A modern, responsive, and secure **Full Stack Volunteer Registration System** developed for **NayePankh Foundation** as part of the Front-End / Full-Stack Development selection task.
 
-This project was built from scratch using clean, semantic markup, custom styling, and vanilla JavaScript to provide a premium user experience with features like a dark/light mode toggle, dynamic sponsorship calculator, and animated statistics.
+This project features a complete landing page with interactive elements connected to a Node.js/Express backend, utilizing an embedded file database, admin session authentication, a dashboard, and report download capabilities.
 
 ---
 
 ## 🌟 Core Features
 
-- **🌓 Toggleable Dark Mode**: Smooth transition between light and dark themes, with automatic user preference caching via `localStorage`.
-- **🍲 Dynamic Sponsorship Calculator**: An interactive range slider and preset buttons that immediately calculate the real-world impact of a donation (meals provided, school kits funded, or sanitary hygiene packs distributed).
-- **📈 Animated Statistics Counter**: A scroll-triggered counter that counts up to target values (e.g., 50,000+ meals) when the impact section enters the screen viewport.
-- **📱 Responsive Layout & Mobile Drawer**: Tailored layout grids that stack on smaller viewports and a custom hamburger menu that slides open a mobile navigation panel.
-- **🛡️ Custom Toast System**: Micro-interactions for form submissions (Donations and Volunteer Registration) displaying toast alerts.
-- **♿ Accessibility**: Structured using semantic HTML5 elements (`<header>`, `<main>`, `<section>`, `<footer>`) with correct ARIA label attributes.
+### 👤 Volunteer Registration System
+- On-ground registration form capturing: Full Name, Email, Phone, Area of Interest, and Message.
+- Field validation and real-time asynchronous API submissions (`fetch`/AJAX).
+- Custom animated Toast notification alerts for success/failure feedback.
+
+### 🌓 Toggleable Dark Mode
+- Smooth transition between light and dark themes across all pages (Landing and Admin Dashboard).
+- Caches preference dynamically in the client's `localStorage` for visual consistency.
+
+### 🍲 Dynamic Sponsorship Calculator
+- Interactive range slider and presets (₹1,000 to ₹10,000) that dynamically compute the tangible outcome of a donation (Nutritious meals, school bags/uniform kits, menstrual hygiene packs).
+
+### 🛡️ Administrative Dashboard & Security
+- **Authentication**: Protected admin panel access supported by session tracking (`express-session`).
+- **Default Login Credentials**: 
+  - **Username**: `admin`
+  - **Password**: `admin123`
+- **Volunteers Management**:
+  - Summarized stats widgets showing total registered count, main preferred interest area, and new submissions (last 24 hours).
+  - Searchable filter bar to query registrations instantly by name/email/phone.
+  - Category dropdown filter to filter records by specific initiatives.
+  - Delete capability to safely manage/remove registrations.
+
+### 📥 Dynamic Reports
+- **CSV Report Generator**: Generates a standard comma-separated format document of all current registrants including register times and messages. Initiated with a simple button click directly on the dashboard.
 
 ---
 
@@ -22,71 +41,65 @@ This project was built from scratch using clean, semantic markup, custom styling
 ```text
 nayepankh-webpage/
 │
-├── assets/
-│   └── hero_banner.png    # Custom vector illustration for the hero section
+├── public/                 # Static Frontend client assets
+│   ├── assets/
+│   │   └── hero_banner.png # Custom vector illustration
+│   ├── index.html          # Landing page & registration form
+│   ├── app.js              # Theme manager & dynamic donation calculator
+│   ├── admin.html          # Admin login and dashboard panel
+│   ├── admin.js            # Admin authentication & dashboard render logic
+│   └── styles.css          # Unified styling sheet for pages & themes
 │
-├── index.html             # Semantic markup shell and layout sections
-├── styles.css             # Theme variables, responsive layouts, and animations
-├── app.js                 # Theme caching, tabs, calculator, and observers
-└── README.md              # Project documentation
+├── server.js               # Node.js / Express backend server
+├── database.json           # Local JSON database (automatically initialized)
+├── package.json            # Node.js dependencies and script configs
+└── README.md               # Project documentation
 ```
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Tech Stack & Dependencies
 
-- **HTML5**: Semantic tags, custom SVG shapes, and accessibility markers.
-- **CSS3**: Variables for custom themes, CSS Grid, Flexbox, Keyframes, and media queries.
-- **Vanilla JavaScript (ES6)**: DOM manipulation, event triggers, Intersection Observer API, and `localStorage`.
+- **Frontend**: HTML5 (Semantic elements & ARIA tags), CSS3 (Custom variables, responsive grids, keyframes), Vanilla JavaScript (ES6, Intersection Observer API).
+- **Backend**: Node.js, Express.js (REST API, routing, static folders).
+- **Authentication**: `express-session` for secure administrative cookie sessions.
+- **Database**: Self-contained JSON file storage (`database.json`) for seamless zero-install deployment across systems.
 
 ---
 
-## 🚀 Implementation Steps
+## 🚀 REST API Reference
 
-The development of this project followed a structured frontend workflow:
-
-1. **Research & Concept Mapping**:
-   - Researched NayePankh Foundation's primary initiatives (Hunger Relief, Quality Education, Menstrual Hygiene, and Clothing Drives).
-   - Designed a color palette built around a primary deep brand blue, using soft teal accents and gold highlights to evoke trust, youthfulness, and hope.
-
-2. **Core Layout Setup (`index.html`)**:
-   - Built a semantic layout division containing the Header, Hero, About Us, Initiatives, Impact Stats, Get Involved Hub (tabs for Donation & Volunteer forms), FAQs, and Footer.
-   - Used custom inline SVG paths instead of external icon bundles to guarantee lightning-fast load times and consistent rendering.
-
-3. **Design System & Themes (`styles.css`)**:
-   - Configured custom CSS properties (`:root` and `[data-theme="dark"]`) to manage backgrounds, borders, shadow depths, and fonts.
-   - Built responsive styles using a mobile-first philosophy, utilizing layout breakpoints to adapt elements from wide grids down to stacked layouts.
-
-4. **Logical Handlers & Animations (`app.js`)**:
-   - Handled theme switching using `documentElement.setAttribute` and cached user preferences to ensure consistency on page refresh.
-   - Configured an `IntersectionObserver` to trigger statistics counter increments when the user reaches the impact grid.
-   - Programmed the dynamic sponsorship calculator by mapping custom slider inputs and presets directly to unit procurement costs (₹25 per meal, ₹125 per pad pack, ₹1000 per school kit).
-
-5. **Local Verification**:
-   - Tested form inputs, layout breakpoints, and cross-browser consistency.
-   - Refined the keyboard navigation structure to ensure buttons and forms are fully focusable.
+| Endpoint | Method | Auth | Description |
+| :--- | :--- | :---: | :--- |
+| `/api/register` | `POST` | Public | Submits a new volunteer registration form. |
+| `/api/admin/login` | `POST` | Public | Authenticates admin credentials and opens session. |
+| `/api/admin/logout` | `POST` | Public | Terminates active admin session. |
+| `/api/admin/status` | `GET` | Public | Returns true/false authentication status. |
+| `/api/admin/volunteers` | `GET` | Admin | Fetches list of registered volunteers sorted by date. |
+| `/api/admin/volunteers/:id`| `DELETE`| Admin | Deletes a volunteer registration. |
+| `/api/admin/report` | `GET` | Admin | Streams volunteer list as a downloadable CSV. |
 
 ---
 
 ## 💻 How to Run Locally
 
-Since this is a client-side vanilla application, you do not need to install external packages or compile any scripts.
+Since this is a Node.js full stack application, you need to start the server backend to run it:
 
-### Option A: Open directly in browser
-1. Clone or download the repository.
-2. Navigate to the project root directory.
-3. Double-click the `index.html` file to launch it in your preferred web browser.
-
-### Option B: Run a local server
-If you have Python installed, you can serve the files locally:
-1. Open your terminal/command line in the project folder.
-2. Run the command:
+1. Clone or download this project.
+2. Open your terminal in the `nayepankh-webpage` root folder.
+3. Install dependencies:
    ```bash
-   python -m http.server 8000
+   npm install
    ```
-3. Open your browser and go to `http://localhost:8000`.
+4. Start the server:
+   ```bash
+   npm start
+   ```
+5. Open your web browser and go to:
+   - **User Landing Page**: [http://localhost:3000](http://localhost:3000)
+   - **Admin Dashboard**: [http://localhost:3000/admin.html](http://localhost:3000/admin.html) (Credentials: `admin` / `admin123`)
 
 ---
 
-## 📄 Licensing & Affiliation
-This project was created purely as a selection task submission for the NayePankh Foundation internship program. All brand names, logos, and organization initiatives belong to **NayePankh Foundation**.
+## 📄 License & Affiliation
+This project was created as a submission for the NayePankh Foundation internship program. All brand names, logos, and initiatives belong to the **NayePankh Foundation**.
